@@ -41,6 +41,8 @@ templates/                 copy-paste scaffolds (tickets, API reference, commit 
 examples/desk-booking/     a small filled-in example of the main documents
 scripts/                   init (bash and PowerShell), link check, full docs verify
 AGENTS.md  CLAUDE.md       rules every AI tool follows
+.claude/                   Claude Code: slash commands and shared settings
+.cursor/rules/             Cursor: rules that point to AGENTS.md
 ```
 
 ## The five rules (the spine)

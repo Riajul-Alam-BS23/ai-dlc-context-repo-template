@@ -1,0 +1,20 @@
+---
+description: Load the project context first and follow the plan-before-act protocol
+alwaysApply: true
+---
+
+# Project context
+
+This is the context repo for the project. It holds documents, not application code.
+
+At the start of every session load, in order:
+
+1. AGENTS.md
+2. PROJECT-INDEX.md
+3. .ai/context/project-overview.md
+4. .ai/AI-ASSISTANT-RULES.md
+
+Then state the project, architecture, current phase and the ALWAYS/NEVER rules, and wait for confirmation.
+
+Follow AGENTS.md for everything else: present a plan and a file-change table, wait for explicit approval before editing, and do not commit unless asked.
+Do not repeat rules here. AGENTS.md and .ai/AI-ASSISTANT-RULES.md are the source of truth.

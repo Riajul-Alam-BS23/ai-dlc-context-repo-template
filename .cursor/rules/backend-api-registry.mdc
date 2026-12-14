@@ -1,0 +1,19 @@
+---
+description: Use the API registry and never invent an endpoint path
+globs:
+  - "docs/05-breakdown/**/*.md"
+  - "docs/04-reference/**/*.md"
+alwaysApply: false
+---
+
+# Backend API registry
+
+When a document or task refers to an API endpoint:
+
+1. Find the module's `api:*` IDs.
+2. Look them up in docs/05-breakdown/backend/BACKEND-INDEX.md.
+3. Use only rows with status `verified`. For `pending` or `not_deployed`, stop and ask. Never invent a path.
+4. Never rename a published `api:*` ID. Mark the old row `deprecated` and add a new one.
+5. Update BACKEND-INDEX.md in the same change as any contract change.
+
+Full rules: docs/process/AGENT-RULES-BACKEND-API.md

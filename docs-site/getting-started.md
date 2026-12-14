@@ -45,6 +45,14 @@ These four files load into every AI session, so keep them short and true.
 | `.ai/context/project-overview.md` | Vision, users, stack, architecture, constraints, out of scope. |
 | `.ai/AI-ASSISTANT-RULES.md` | Replace the examples with your stack's ALWAYS and NEVER rules. |
 
+!!! tip "Tool setup is included"
+    The repo already has config for the two most common AI tools. Both only point at `AGENTS.md`, so the rules live in one place.
+
+    - **Claude Code:** `CLAUDE.md` plus slash commands in `.claude/commands/`: `/load-context`, `/impact-analysis`, `/new-adr` and `/verify-docs`.
+    - **Cursor:** rules in `.cursor/rules/` that load the context files first and protect the API registry.
+
+    Using another tool (Copilot, ChatGPT)? Paste the starter prompt in step 5 instead.
+
 ## 4. Work through the phases
 
 Start with **Phase 0** (`docs/00-project-context/PROJECT-CONTEXT.md`). Each phase has a template and an exit check in `PROJECT-INDEX.md`.
@@ -54,7 +62,7 @@ Start with **Phase 0** (`docs/00-project-context/PROJECT-CONTEXT.md`). Each phas
 
 ## 5. Run your first AI session
 
-Open a **new chat** for each task, then paste:
+Open a **new chat** for each task. In Claude Code, run `/load-context`. In Cursor, the always-on rule loads them for you. Otherwise paste:
 
 ```text
 I'm working on My Project. Load, in order: AGENTS.md, PROJECT-INDEX.md,

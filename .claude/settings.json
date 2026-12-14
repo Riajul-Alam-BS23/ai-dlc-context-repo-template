@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/check-doc-links.sh)",
+      "Bash(./scripts/verify-project-docs.sh)"
+    ]
+  }
+}

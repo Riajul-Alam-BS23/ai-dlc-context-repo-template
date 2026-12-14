@@ -6,3 +6,4 @@
 .ai/context-recovery-log.md
 site-src/
 site/
+.claude/settings.local.json
