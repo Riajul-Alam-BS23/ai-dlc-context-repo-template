@@ -5,6 +5,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=lib.sh
 . "$ROOT/tests/lib.sh"
 
+V="$(tr -d '[:space:]' < "$ROOT/TEMPLATE-VERSION")"   # the version this template ships
+NEWV="9.9.0"                                          # a newer version for the simulated upstream
 T="$(mktemp -d)"
 trap 'rm -rf "$T"' EXIT
 UP="$T/upstream"
@@ -17,7 +19,7 @@ copy_template "$ROOT" "$P"
 "$P/scripts/init.sh" "Test Co" >/dev/null
 assert_file "$P/.template-lock" "init writes .template-lock"
 assert_contains "$P/.template-lock" '^project_kebab=test-co$' "lock records the kebab name"
-assert_contains "$P/.template-lock" '^version=1\.1\.0$' "lock records the template version"
+assert_contains "$P/.template-lock" "^version=${V}$" "lock records the template version"
 assert_contains "$P/.template-lock" 'sha256 [0-9a-f]{64}  scripts/update-from-template.sh' "lock hashes managed files"
 assert_not_contains "$P/.template-lock" '  PROJECT-INDEX.md$' "lock leaves seed files out"
 git -C "$P" init -q
@@ -38,10 +40,10 @@ echo "# New guide" > "$UP/docs/process/NEW-GUIDE.md"                            
 mkdir -p "$UP/docs/07-new" && echo "# New phase" > "$UP/docs/07-new/README.md"              # new seed
 rm "$UP/templates/commit-message-template.md"                                               # removed upstream
 rm "$P/.ai/workflows/design-review-workflow.md"                                             # deleted locally
-echo "1.2.0" > "$UP/TEMPLATE-VERSION"
+echo "$NEWV" > "$UP/TEMPLATE-VERSION"
 # New changelog entry above 1.1.0.
-printf '## [1.2.0] - 2027-01-10\n\n- Something new.\n' > "$T/changelog-head"
-awk 'NR==FNR { head = head $0 "\n"; next } /^## \[1\.1\.0\]/ && !done { printf "%s\n", head; done = 1 } { print }' "$T/changelog-head" "$UP/CHANGELOG.md" > "$T/changelog" && cp "$T/changelog" "$UP/CHANGELOG.md"
+printf '## [%s] - 2027-01-10\n\n- Something new.\n' "$NEWV" > "$T/changelog-head"
+awk 'NR==FNR { head = head $0 "\n"; next } /^## \[/ && !done { printf "%s\n", head; done = 1 } { print }' "$T/changelog-head" "$UP/CHANGELOG.md" > "$T/changelog" && cp "$T/changelog" "$UP/CHANGELOG.md"
 git_commit_all "$P" "local edits"
 
 "$P/scripts/update-from-template.sh" --source "$UP" > "$T/r2" 2>&1
@@ -58,10 +60,10 @@ assert_contains "$T/r2" '    docs/07-new/README.md' "new seed names the file"
 assert_contains "$T/r2" 'REMOVED UPSTREAM.*: 1' "one removed upstream"
 assert_contains "$T/r2" '    templates/commit-message-template.md' "removed names the file"
 assert_contains "$T/r2" 'DELETED LOCALLY.*: 1' "one deleted locally"
-assert_contains "$T/r2" 'latest  : template 1.2.0' "shows the latest version"
-assert_contains "$T/r2" 'Changes since 1.1.0' "shows the changelog since the locked version"
+assert_contains "$T/r2" "latest  : template ${NEWV}" "shows the latest version"
+assert_contains "$T/r2" "Changes since ${V}" "shows the changelog since the locked version"
 assert_contains "$T/r2" 'Something new' "changelog text is shown"
-assert_not_contains "$T/r2" '\[1\.1\.0\] - 2026' "changelog shows only versions newer than the locked one"
+assert_not_contains "$T/r2" "\\[${V}\\] - 2026" "changelog shows only versions newer than the locked one"
 
 "$P/scripts/update-from-template.sh" --source "$UP" --check > /dev/null 2>&1
 assert_exit 1 $? "--check exits 1 when something needs attention"
@@ -87,7 +89,7 @@ assert_file "$P/docs/process/NEW-GUIDE.md" "new managed file was added"
 assert_no_file "$P/docs/07-new/README.md" "new seed file was not added without --add-seeds"
 assert_file "$P/templates/commit-message-template.md" "removed upstream file was not deleted"
 assert_no_file "$P/.ai/workflows/design-review-workflow.md" "locally deleted file stayed deleted"
-assert_contains "$P/.template-lock" '^version=1\.2\.0$' "lock moved to the new version"
+assert_contains "$P/.template-lock" "^version=${NEWV}$" "lock moved to the new version"
 assert_contains "$T/r4" 'Applied 2 update' "summary counts the applied updates"
 
 # 6. After applying: the conflict remains visible, the rest is settled.

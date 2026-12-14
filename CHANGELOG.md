@@ -8,6 +8,33 @@ Changes to the template itself, newest first. Versions follow semver:
 
 `scripts/update-from-template.sh` reads this file to show a project what changed since the version it started from.
 
+## [1.2.0] - 2026-12-14
+
+A Claude Code layer, stack profiles, and a way to test that the AI really understands the project.
+
+### Added
+
+- `scripts/check-context.sh` and `.ai/context-test.md`: the context test. It asks Claude the questions in the file, in a sandbox that holds only the four Tier-1 files, and grades the answers by expected words. Costs a few cents per question. `.github/workflows/context-test.yml` runs it by hand in CI.
+- Stack profiles: `profiles/` and `scripts/apply-profile.sh`. The first profile is `spring-boot-ddd` (rules, standards, two starter ADRs).
+- Claude Code skills in `.claude/skills/`: `load-context`, `impact-analysis` (auto), `new-adr`, `verify-docs`, `doc-sync` (auto), `update-template`, `check-context`.
+- Claude Code subagents `docs-reviewer` and `decision-researcher`, and path-scoped rules in `.claude/rules/`.
+- Claude Code hooks in `.claude/hooks/`: project status at session start, a guard for `.template-lock` and the ID registry, and doc checks after a Markdown edit. They need `jq`.
+- `@` imports in `CLAUDE.md`, so the four Tier-1 files load into every Claude Code session.
+- `.mcp.json.example`: a GitHub MCP server entry to copy.
+- `kits/code-repo/` and `scripts/export-code-kit.sh`: a `CLAUDE.md`, a pull request template and a `Docs:` line check for a code repo.
+- Markers in `.ai/AI-ASSISTANT-RULES.md` for the profile block.
+
+### Changed
+
+- The slash commands in `.claude/commands/` became skills with the same names (`/load-context`, `/impact-analysis`, `/new-adr`, `/verify-docs`).
+- `.claude/settings.json` now has hooks, and allows the new read-only checks.
+
+### Upgrade notes
+
+- Delete `.claude/commands/`. The skills replace it, and a skill wins over a command of the same name.
+- `.claude/settings.json`, `CLAUDE.md`, `.ai/AI-ASSISTANT-RULES.md` and the context test are seed files, so the update script will not change them. Merge by hand: the `hooks` block from `.claude/settings.json`, the `@` imports from `CLAUDE.md`, the `<!-- profile:start -->` and `<!-- profile:end -->` markers around the project-specific section of the rules file, and a copy of `.ai/context-test.md`.
+- Claude Code ignores a project's `.claude/settings.json`, hooks included, until you trust the folder. Run `claude` in it once and accept the trust dialog.
+
 ## [1.1.0] - 2026-12-14
 
 Staying up to date, and checks that keep the documents honest.

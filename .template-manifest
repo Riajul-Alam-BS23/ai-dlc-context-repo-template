@@ -26,7 +26,10 @@ ignore .github/workflows/pages.yml
 # Owned by the template
 managed .template-manifest
 managed scripts/
-managed .claude/commands/
+managed .claude/skills/
+managed .claude/agents/
+managed .claude/hooks/
+managed .claude/rules/
 managed .cursor/rules/
 managed .ai/workflows/
 managed .ai/SESSION-PROTOCOL.md
@@ -41,6 +44,10 @@ managed docs/05-breakdown/modules/MODULE-TEMPLATE.md
 managed docs/05-breakdown/backend/README.md
 managed docs/06-development/TEST-CONTEXT-TEMPLATE.md
 managed templates/
+managed profiles/
+managed kits/
+managed .mcp.json.example
+managed .github/workflows/context-test.yml
 managed AI-SESSION-GUIDE.md
 managed CONTEXT-RECOVERY.md
 managed .github/workflows/docs-check.yml
