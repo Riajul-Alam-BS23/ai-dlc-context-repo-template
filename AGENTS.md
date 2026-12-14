@@ -37,6 +37,10 @@ follow [docs/process/IMPACT-ANALYSIS.md](docs/process/IMPACT-ANALYSIS.md). A one
 4. Add or change an endpoint: update `docs/05-breakdown/backend/BACKEND-INDEX.md` in the same change.
 5. Never rename a published `FR-*`, `api:*`, `ADR-*` or `PDR-*` ID.
 6. Run `./scripts/check-doc-links.sh` after editing many links.
+7. Run `./scripts/verify-project-docs.sh` before finishing a documentation change. It follows the IDs (`check-traceability.sh`)
+   and checks front matter and decision statuses (`check-context-health.sh`). Fix errors; report warnings.
+8. When you review a document, update its `last_reviewed` (and `status`, `owner`) in the front matter.
+9. Keep the Tier-1 files short. Put detail in `docs/` and link to it.
 
 See [docs/process/DOCUMENTATION-SYNC.md](docs/process/DOCUMENTATION-SYNC.md).
 

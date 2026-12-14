@@ -152,6 +152,12 @@ Skip what does not apply: a small project can run phases 0 to 2 and one module o
 
     A small filled-in project, so you can see the finished shape.
 
+-   :material-update:{ .lg .middle } **[Staying up to date](staying-up-to-date.md)**
+
+    ---
+
+    Pull template updates, and checks that keep IDs and documents honest.
+
 -   :material-book-alphabet:{ .lg .middle } **[Glossary](docs/GLOSSARY.md)**
 
     ---

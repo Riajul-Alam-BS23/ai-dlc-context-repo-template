@@ -37,6 +37,16 @@ Terms are defined in [GLOSSARY.md](GLOSSARY.md).
 
 **Where does a decision go?** Open question: a PDR under `docs/03-architecture/decisions/pending/`. Decided: an ADR in `docs/03-architecture/decisions/`. Both are listed in `decisions/README.md`.
 
+**How do I get the template's newer scripts and guides into my project?** Run `./scripts/update-from-template.sh` for a read-only report, then `--apply-safe` on a clean git tree. It updates only files the template owns and you did not change, lists conflicts for you to merge, and never commits or deletes. See the "Staying up to date" page on the site.
+
+**My repo was made before the lock existed.** Run `./scripts/update-from-template.sh --adopt --name "My Project" --version 1.0.0` once, using the version you started from.
+
+**The traceability check says an ID is "gone". What now?** A published ID (listed in `docs/id-registry.txt`) is no longer defined. Restore it, or keep its row and mark it `deprecated`. IDs are never renamed. If you truly never published it, remove it from the registry by hand and say why in the PR.
+
+**Why does the health check want an owner?** A document that is `review` or `approved` needs a named person, so someone is responsible for keeping it true. `draft` documents may have no owner yet.
+
+**The Tier-1 size warning keeps appearing.** The four files loaded every session are over the word budget. Move detail into `docs/` and link to it. Raise the limit with `--budget` only if the extra content really belongs in every session.
+
 ## AI sessions
 
 **Should I start a new chat for each task?** Yes, when you switch task, module, feature or repo. Load the Tier-1 files and add only the new task's context. Continue the same chat only for the same ticket on the same day.

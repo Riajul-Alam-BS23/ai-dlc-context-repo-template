@@ -7,6 +7,9 @@
 - [ ] If an HTTP endpoint was added, removed or changed, `BACKEND-INDEX.md` is updated.
 - [ ] Impact analysis was done for schema, API or shared-interface changes.
 - [ ] Links checked (`./scripts/check-doc-links.sh`) if many were edited.
+- [ ] `./scripts/verify-project-docs.sh` passes (links, IDs, front matter, decisions). CI runs it on the pull request.
+- [ ] New `FR-*`, `api:*`, ADR or PDR IDs are published: `./scripts/check-traceability.sh --update-registry`.
+- [ ] `last_reviewed` (and `status`, `owner`) updated on every document you reviewed.
 
 ## Architecture or spec changes
 

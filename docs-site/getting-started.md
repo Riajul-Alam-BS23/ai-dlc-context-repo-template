@@ -80,7 +80,8 @@ Then add the task's own context (the module doc, API entries, ADRs), state what 
 - Change code and docs in the same pull request ([PR checklist](docs/process/PR-CHECKLIST.md)).
 - Before schema, API or shared-interface changes, do an [impact analysis](docs/process/IMPACT-ANALYSIS.md).
 - Record decisions as ADRs, open questions as PDRs ([workflows](ai/workflows/README.md)).
-- Run `./scripts/verify-project-docs.sh` before a big docs merge.
+- Run `./scripts/verify-project-docs.sh` before a big docs merge. It checks links, IDs and front matter, and CI runs it on every pull request.
+- Pull the template's newer scripts and guides with `./scripts/update-from-template.sh`. See [Staying up to date](staying-up-to-date.md).
 
 ## Where next
 

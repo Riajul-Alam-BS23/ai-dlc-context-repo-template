@@ -39,7 +39,9 @@ docs/
   process/                 impact analysis, doc sync, PR checklist
 templates/                 copy-paste scaffolds (tickets, API reference, commit messages)
 examples/desk-booking/     a small filled-in example of the main documents
-scripts/                   init (bash and PowerShell), link check, full docs verify
+scripts/                   init, template update, link/ID/health checks, full docs verify
+tests/                     tests for the scripts (template maintainers)
+TEMPLATE-VERSION  CHANGELOG.md  .template-manifest   versioning and the upgrade path
 AGENTS.md  CLAUDE.md       rules every AI tool follows
 .claude/                   Claude Code: slash commands and shared settings
 .cursor/rules/             Cursor: rules that point to AGENTS.md

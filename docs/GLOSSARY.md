@@ -82,3 +82,19 @@ Terms used in this repo. Use Ctrl-F or Cmd-F to find one.
 IDs are never renamed once published. ADR-001 records the platform and stack, ADR-002 the architecture pattern, and both must be Accepted before Phase 5.
 
 API registry statuses: `verified` (smoke-tested), `pending` (agreed, not confirmed), `not_deployed` (documented, missing), `deprecated` (replaced).
+
+## Keeping it in sync
+
+| Term | Meaning |
+|---|---|
+| Template version | The version in `TEMPLATE-VERSION` (semver). A project records the version it last synced with in `.template-lock`. |
+| Changelog | `CHANGELOG.md`: what changed in each template version, with upgrade notes. |
+| Template manifest | `.template-manifest`: marks each template file managed, seed or ignored. |
+| Managed file | A file the template owns, such as scripts and process docs. `update-from-template.sh` may update it. |
+| Seed file | A starter file copied once, then yours, such as `PROJECT-INDEX.md`. Never updated automatically. |
+| Template lock | `.template-lock`: the version and the hash of each managed file as shipped. It lets the update script tell your edits from the template's. |
+| Traceability | Following an ID from requirement to ticket, QA scenario and API, to prove nothing is missing or orphaned. `scripts/check-traceability.sh`. |
+| ID registry | `docs/id-registry.txt`: the published IDs. A listed ID that disappears fails the check, which enforces "never rename an ID". |
+| Front matter | The `status`, `owner` and `last_reviewed` block at the top of a document, between `---` lines. |
+| Context health | The checks on front matter, decision statuses, review age and the size of the files loaded every session. `scripts/check-context-health.sh`. |
+| Context budget | The word limit for the Tier-1 files. They load into every session, so they must stay small. |

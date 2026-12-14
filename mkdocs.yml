@@ -69,6 +69,7 @@ nav:
   - Home: index.md
   - Get started:
       - Quick start: getting-started.md
+      - Staying up to date: staying-up-to-date.md
       - Repo README: repo-readme.md
       - Project index: PROJECT-INDEX.md
       - AI session guide: AI-SESSION-GUIDE.md
@@ -120,3 +121,4 @@ nav:
       - Glossary: docs/GLOSSARY.md
       - FAQ: docs/FAQ.md
       - Scripts: scripts/README.md
+      - Changelog: changelog.md

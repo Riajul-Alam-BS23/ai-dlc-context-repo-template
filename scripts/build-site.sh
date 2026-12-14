@@ -14,6 +14,8 @@ mkdir -p "$out/scripts"
 # The home page and quick start are written for the site; the repo README is kept as a page too.
 cp "$root/docs-site/index.md" "$out/index.md"
 cp "$root/docs-site/getting-started.md" "$out/getting-started.md"
+cp "$root/docs-site/staying-up-to-date.md" "$out/staying-up-to-date.md"
+cp "$root/CHANGELOG.md" "$out/changelog.md"
 cp "$root/README.md" "$out/repo-readme.md"
 mkdir -p "$out/stylesheets"
 cp "$root/docs-site/extra.css" "$out/stylesheets/extra.css"
