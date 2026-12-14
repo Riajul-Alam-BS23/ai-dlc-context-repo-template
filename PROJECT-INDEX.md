@@ -48,7 +48,7 @@ Master index. Keep it current: the Doc DRI owns it. Last updated: {{DATE}}
 
 ## Decisions
 
-ADR index (add a row per ADR):
+The full index is [docs/03-architecture/decisions/README.md](docs/03-architecture/decisions/README.md). Summary:
 
 | ID | Title | Status |
 |---|---|---|

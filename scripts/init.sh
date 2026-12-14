@@ -9,6 +9,8 @@ if [ $# -ne 1 ] || [ -z "$1" ]; then
 fi
 
 name="$1"
+# Escape characters that are special in a sed replacement.
+name_escaped="$(printf '%s' "$name" | sed -e 's/[\\&|]/\\&/g')"
 kebab="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')"
 today="$(date -u +%Y-%m-%d)"
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -22,9 +24,9 @@ fi
 find "$root" -type f -name '*.md' -not -path '*/.git/*' -print0 |
   while IFS= read -r -d '' file; do
     sed -i.bak \
-      -e "s/{{PROJECT_NAME}}/$name/g" \
-      -e "s/{{PROJECT_KEBAB}}/$kebab/g" \
-      -e "s/{{DATE}}/$today/g" \
+      -e "s|{{PROJECT_NAME}}|$name_escaped|g" \
+      -e "s|{{PROJECT_KEBAB}}|$kebab|g" \
+      -e "s|{{DATE}}|$today|g" \
       "$file"
     rm -f "$file.bak"
   done

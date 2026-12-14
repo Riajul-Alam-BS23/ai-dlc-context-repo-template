@@ -12,7 +12,8 @@
 
 - [ ] `PROJECT-INDEX.md` "Last updated" and status are current.
 - [ ] `.ai/context/project-overview.md` updated if how the system works changed.
-- [ ] New ADRs are in the ADR index; decided PDRs are marked Decided.
+- [ ] New ADRs and PDRs are in `docs/03-architecture/decisions/README.md`; decided PDRs are marked Decided.
+- [ ] Diagrams updated if the architecture changed (`docs/03-architecture/diagrams/DIAGRAM-UPDATE-PROTOCOL.md`).
 
 ## Code PRs (in the code repo)
 

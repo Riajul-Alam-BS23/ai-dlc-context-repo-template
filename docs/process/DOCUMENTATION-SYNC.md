@@ -17,8 +17,9 @@ Write each fact once and link to it.
 ## Light pass (every PR that touches docs)
 
 - [ ] "Last updated" in `PROJECT-INDEX.md` reflects material changes.
-- [ ] New or changed ADRs appear in the ADR index.
+- [ ] New or changed ADRs and PDRs appear in `docs/03-architecture/decisions/README.md`.
 - [ ] `./scripts/check-doc-links.sh` passes if many links changed.
+- [ ] `./scripts/verify-project-docs.sh` passes before a big docs merge.
 
 ## Deep pass (quarterly or before a major release)
 

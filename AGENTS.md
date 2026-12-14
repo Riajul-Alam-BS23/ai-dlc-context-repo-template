@@ -33,7 +33,7 @@ follow [docs/process/IMPACT-ANALYSIS.md](docs/process/IMPACT-ANALYSIS.md). A one
 
 1. Update `PROJECT-INDEX.md` ("Last updated", status) when the project state changes.
 2. Update `.ai/context/project-overview.md` when how the system works changes.
-3. New or changed ADRs are listed in the ADR index in `PROJECT-INDEX.md`.
+3. New or changed ADRs and PDRs are listed in `docs/03-architecture/decisions/README.md`, and summarised in `PROJECT-INDEX.md`.
 4. Add or change an endpoint: update `docs/05-breakdown/backend/BACKEND-INDEX.md` in the same change.
 5. Never rename a published `FR-*`, `api:*`, `ADR-*` or `PDR-*` ID.
 6. Run `./scripts/check-doc-links.sh` after editing many links.
@@ -47,7 +47,9 @@ See [docs/process/DOCUMENTATION-SYNC.md](docs/process/DOCUMENTATION-SYNC.md).
 | Scope and status | `PROJECT-INDEX.md` |
 | Stack, constraints | `docs/00-project-context/PROJECT-CONTEXT.md` |
 | Requirements | `docs/02-specification/SPECIFICATION.md` |
-| Decisions | `docs/03-architecture/decisions/` |
+| Decisions | `docs/03-architecture/decisions/README.md` |
+| How to run a decision, review or breakdown | `.ai/workflows/README.md` |
+| Terms | `docs/GLOSSARY.md` |
 | A module's tickets | `docs/05-breakdown/modules/` |
 | Endpoints | `docs/05-breakdown/backend/BACKEND-INDEX.md` |
 | Stack-specific rules | `.ai/AI-ASSISTANT-RULES.md` |
