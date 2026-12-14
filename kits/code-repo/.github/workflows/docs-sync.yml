@@ -1,0 +1,25 @@
+name: Docs sync
+
+# Fails a pull request whose description has no "Docs:" line.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  docs-line:
+    runs-on: ubuntu-latest
+    steps:
+      - name: The description names the matching documentation change
+        env:
+          # Passed through the environment, never pasted into the script.
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s\n' "$PR_BODY" | grep -Eiq '^[[:space:]]*Docs:[[:space:]]*(https?://[^[:space:]]+|none needed|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+#[0-9]+)'; then
+            echo "Docs line found."
+          else
+            echo "::error::Add a line to the description: 'Docs: <link to the context repo pull request>' or 'Docs: none needed'."
+            exit 1
+          fi
