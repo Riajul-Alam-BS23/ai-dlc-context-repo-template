@@ -8,7 +8,9 @@
 #   3  Every ADR file is listed in docs/03-architecture/decisions/README.md
 #   4  Template placeholders left over (warning: expected before init.sh)
 #   5  TODO, FIXME and TBD counts under docs/ (information)
-#   6  Reminders for the API registry and diagrams
+#   6  Traceability: FR, ticket, QA, api, ADR and PDR IDs are defined, unique and never lost (check-traceability.sh)
+#   7  Context health: front matter, ADR and PDR statuses, review age, size of the files loaded every session
+#   8  Reminders for the API registry and diagrams
 #
 # Add project-specific required files in the REQUIRED list below.
 # Usage: ./scripts/verify-project-docs.sh
@@ -90,7 +92,25 @@ if [ -d "$ROOT/docs" ]; then
 fi
 echo ""
 
-echo "=== 6. Reminders ==="
+echo "=== 6. Traceability (IDs) ==="
+if [ -x "$ROOT/scripts/check-traceability.sh" ]; then
+  "$ROOT/scripts/check-traceability.sh" || FAIL=1
+else
+  echo "  scripts/check-traceability.sh missing or not executable"
+  FAIL=1
+fi
+echo ""
+
+echo "=== 7. Context health (front matter, decisions, size) ==="
+if [ -x "$ROOT/scripts/check-context-health.sh" ]; then
+  "$ROOT/scripts/check-context-health.sh" || FAIL=1
+else
+  echo "  scripts/check-context-health.sh missing or not executable"
+  FAIL=1
+fi
+echo ""
+
+echo "=== 8. Reminders ==="
 echo "  Changed an endpoint? Update docs/05-breakdown/backend/BACKEND-INDEX.md (docs/process/AGENT-RULES-BACKEND-API.md)."
 echo "  Changed architecture? Follow docs/03-architecture/diagrams/DIAGRAM-UPDATE-PROTOCOL.md."
 echo ""

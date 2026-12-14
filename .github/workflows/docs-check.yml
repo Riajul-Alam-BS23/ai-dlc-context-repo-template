@@ -1,0 +1,28 @@
+name: Docs checks
+
+# Runs the documentation checks on every pull request. Repos made from the template keep this file,
+# so their documents are checked in the same pull request as their code changes.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Links, IDs, front matter and decisions
+        run: ./scripts/verify-project-docs.sh
+
+  # Tests for the template's own scripts. Not needed in a project made from the template.
+  script-tests:
+    if: github.repository == 'Riajul-Alam-BS23/ai-dlc-context-repo-template'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tests/run-all.sh

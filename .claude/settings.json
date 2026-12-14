@@ -2,7 +2,10 @@
   "permissions": {
     "allow": [
       "Bash(./scripts/check-doc-links.sh)",
-      "Bash(./scripts/verify-project-docs.sh)"
+      "Bash(./scripts/check-traceability.sh)",
+      "Bash(./scripts/check-context-health.sh)",
+      "Bash(./scripts/verify-project-docs.sh)",
+      "Bash(./scripts/update-from-template.sh)"
     ]
   }
 }
