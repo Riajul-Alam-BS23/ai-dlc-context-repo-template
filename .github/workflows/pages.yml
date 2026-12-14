@@ -1,0 +1,43 @@
+name: Publish documentation site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+# Runs only in the template repo itself. In a project made from this template, remove the
+# two `if` lines to publish that project's own site (enable Pages with source "GitHub Actions").
+jobs:
+  build:
+    if: github.repository == 'Riajul-Alam-BS23/ai-dlc-context-repo-template'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r docs-site/requirements.txt
+      - run: ./scripts/build-site.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.repository == 'Riajul-Alam-BS23/ai-dlc-context-repo-template'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

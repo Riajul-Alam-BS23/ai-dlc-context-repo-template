@@ -1,7 +1,8 @@
 # {{PROJECT_NAME}} Context Repo
 
 > Template note: this repo is a template. After "Use this template", run `./scripts/init.sh "My Project"`,
-> then delete this note.
+> then delete this note. Docs site: https://riajul-alam-bs23.github.io/ai-dlc-context-repo-template/
+> To publish your own project's site, see the comment at the top of `.github/workflows/pages.yml`.
 
 The context repo holds what a person or an AI assistant must know about **{{PROJECT_NAME}}** before touching code:
 scope, specification, decisions, module breakdown, API registry and working rules. It holds **no application code**.

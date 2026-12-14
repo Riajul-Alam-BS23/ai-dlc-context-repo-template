@@ -4,3 +4,5 @@
 *.bak
 .link-check-failed
 .ai/context-recovery-log.md
+site-src/
+site/

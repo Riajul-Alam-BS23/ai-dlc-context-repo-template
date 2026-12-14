@@ -1,0 +1,78 @@
+site_name: AI-DLC Context Repo Template
+site_description: "A template for an AI-DLC context repo: docs, rules and session files for AI-assisted projects."
+site_url: https://riajul-alam-bs23.github.io/ai-dlc-context-repo-template/
+repo_url: https://github.com/Riajul-Alam-BS23/ai-dlc-context-repo-template
+repo_name: Riajul-Alam-BS23/ai-dlc-context-repo-template
+
+# The site source is assembled by scripts/build-site.sh, so nothing is written twice.
+docs_dir: site-src
+site_dir: site
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Start here:
+      - Project index: PROJECT-INDEX.md
+      - AI session guide: AI-SESSION-GUIDE.md
+      - Context recovery: CONTEXT-RECOVERY.md
+      - AGENTS.md: AGENTS.md
+      - Glossary: docs/GLOSSARY.md
+      - FAQ: docs/FAQ.md
+  - Phases:
+      - 0 Project context: docs/00-project-context/PROJECT-CONTEXT.md
+      - 1 Concept note: docs/01-concept/CONCEPT-NOTE.md
+      - 2 Specification: docs/02-specification/SPECIFICATION.md
+      - 3 Business and tech context: docs/03-context/BUSINESS-TECH-CONTEXT.md
+      - 4 Context directories: docs/04-context-directories/README.md
+      - 5 Module breakdown: docs/05-breakdown/modules/MODULE-TEMPLATE.md
+      - 5 Backend index: docs/05-breakdown/backend/BACKEND-INDEX.md
+      - 6 Test context: docs/06-development/TEST-CONTEXT-TEMPLATE.md
+  - Decisions:
+      - Index: docs/03-architecture/decisions/README.md
+      - ADR template: docs/03-architecture/decisions/ADR-TEMPLATE.md
+      - PDR template: docs/03-architecture/decisions/PDR-TEMPLATE.md
+      - Diagram update protocol: docs/03-architecture/diagrams/DIAGRAM-UPDATE-PROTOCOL.md
+  - Process:
+      - Impact analysis: docs/process/IMPACT-ANALYSIS.md
+      - Documentation sync: docs/process/DOCUMENTATION-SYNC.md
+      - PR checklist: docs/process/PR-CHECKLIST.md
+      - Backend API agent rules: docs/process/AGENT-RULES-BACKEND-API.md
+  - AI rules:
+      - Assistant rules: ai/AI-ASSISTANT-RULES.md
+      - Session protocol: ai/SESSION-PROTOCOL.md
+      - Project overview: ai/context/project-overview.md
+      - Service template: ai/context/services/SERVICE-TEMPLATE.md
+  - Workflows:
+      - Overview: ai/workflows/README.md
+      - Pending decision: ai/workflows/pending-decision-workflow.md
+      - Decision protocol: ai/workflows/decision-making-protocol.md
+      - Architecture review: ai/workflows/architecture-review-checklist.md
+      - Task breakdown: ai/workflows/task-breakdown-guide.md
+      - Design review: ai/workflows/design-review-workflow.md
+      - Backend API mapping: ai/workflows/backend-api-mapping-workflow.md
+  - Templates:
+      - Sprint ticket: starter-templates/sprint-ticket-template.md
+      - API reference: starter-templates/api-reference-template.md
+      - Commit message: starter-templates/commit-message-template.md
+  - Example (Desk Booking):
+      - About: examples/desk-booking/README.md
+      - Project context: examples/desk-booking/PROJECT-CONTEXT.md
+      - Project index: examples/desk-booking/PROJECT-INDEX.md
+      - Concept note: examples/desk-booking/CONCEPT-NOTE.md
+      - Specification: examples/desk-booking/SPECIFICATION.md
+      - ADR-001: examples/desk-booking/ADR-001-stack.md
+      - Module 01: examples/desk-booking/MODULE-01-booking.md
+  - Scripts: scripts/README.md
