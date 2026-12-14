@@ -6,7 +6,7 @@ last_reviewed: {{DATE}}
 
 # AI Assistant Rules
 
-Project rules for every AI tool. Keep the universal section. Replace the examples in the project-specific section with your stack's rules and delete what does not apply.
+Project rules for every AI tool. Keep the universal section. Replace the examples in the project-specific section with your stack's rules and delete what does not apply, or apply a stack profile (`./scripts/apply-profile.sh`, see `profiles/README.md`).
 
 ## Universal (keep)
 
@@ -32,6 +32,8 @@ Project rules for every AI tool. Keep the universal section. Replace the example
 
 ## Project-specific (fill in)
 
+<!-- profile:start -->
+
 ### ALWAYS
 
 - {e.g. read the module doc and its `FR-*` entries before coding}
@@ -52,3 +54,4 @@ Project rules for every AI tool. Keep the universal section. Replace the example
 - [ ] Build and tests pass.
 - [ ] Docs updated (index, ADR, `BACKEND-INDEX.md`).
 - [ ] No secrets, no generated files.
+<!-- profile:end -->
