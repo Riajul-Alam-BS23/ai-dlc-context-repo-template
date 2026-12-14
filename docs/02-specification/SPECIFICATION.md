@@ -1,10 +1,17 @@
+---
+status: draft
+owner:
+last_reviewed: {{DATE}}
+---
+
 # Specification: {{PROJECT_NAME}}
 
-Phase 2. Author: {PM}, reviewed by the architect. Status: Draft | Under review | Approved. Last updated: {{DATE}}
+Phase 2. Author: {PM}, reviewed by the architect. Last updated: {{DATE}}. The status is in the front matter above.
 
 ## ID scheme
 
-`FR-{MODULE}-{NNN}`, for example `FR-LEADS-001`. IDs are stable: never rename one once the breakdown refers to it.
+`FR-{MODULE}-{NNN}`: the module in capitals, then three digits. IDs are stable: never rename one once the breakdown refers to it.
+`scripts/check-traceability.sh` checks that every ID used elsewhere is defined here.
 
 ## Priority legend
 

@@ -1,3 +1,9 @@
+---
+status: draft
+owner:
+last_reviewed: {{DATE}}
+---
+
 # Business and Technical Context
 
 Phase 3. Owner: {Business architect}. Last updated: {{DATE}}

@@ -1,8 +1,14 @@
+---
+status: draft
+owner:
+last_reviewed: {{DATE}}
+---
+
 # Concept Note: {{PROJECT_NAME}}
 
-Phase 1. Author: {PM}. Status: Draft | Under review | Approved. Last updated: {{DATE}}
+Phase 1. Author: {PM}. Last updated: {{DATE}}
 
-"Approved" unlocks Phase 2 (the specification).
+Set `status: approved` in the front matter (and name an `owner`) to unlock Phase 2 (the specification).
 
 ## Vision
 

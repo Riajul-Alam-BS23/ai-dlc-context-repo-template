@@ -1,0 +1,3 @@
+# Published IDs. Never rename or remove one: mark it deprecated instead.
+# Add new IDs with: ./scripts/check-traceability.sh --update-registry
+# One ID per line: FR-*, api:*, ADR-*, PDR-*.

@@ -1,3 +1,9 @@
+---
+status: approved
+owner: Priya
+last_reviewed: 2026-04-20
+---
+
 # 01-booking
 
 | Field | Value |
@@ -54,6 +60,8 @@ Design status: Pending
 |---|---|---|
 | BOOK-QA-001 | Two users book the same desk at once | FR-BOOKING-002 |
 | BOOK-QA-002 | Cancel after the cutoff is refused | FR-BOOKING-003 |
+| BOOK-QA-003 | A date outside the next 14 days is refused | FR-BOOKING-001 |
+| BOOK-QA-004 | Cancelled bookings are not listed | FR-BOOKING-004 |
 
 ## Backend dependencies
 

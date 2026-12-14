@@ -1,3 +1,9 @@
+---
+status: draft
+owner:
+last_reviewed: {{DATE}}
+---
+
 # Test Context: {MODULE}
 
 Copy to `TEST-CONTEXT-{MODULE}.md`, one per module.

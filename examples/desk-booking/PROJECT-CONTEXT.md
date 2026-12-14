@@ -1,3 +1,9 @@
+---
+status: approved
+owner: Priya
+last_reviewed: 2026-03-02
+---
+
 # Project Context: Desk Booking
 
 Phase 0. Owner: Priya (tech lead). Last updated: 2026-03-02

@@ -1,3 +1,9 @@
+---
+status: approved
+owner: Marco
+last_reviewed: 2026-03-23
+---
+
 # Specification: Desk Booking
 
 Phase 2. Author: Marco, reviewed by Priya. Status: Approved. Last updated: 2026-03-23

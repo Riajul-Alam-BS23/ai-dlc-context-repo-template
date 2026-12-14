@@ -1,3 +1,9 @@
+---
+status: draft
+owner:
+last_reviewed: {{DATE}}
+---
+
 # {{PROJECT_NAME}}: Project Index
 
 Master index. Keep it current: the Doc DRI owns it. Last updated: {{DATE}}

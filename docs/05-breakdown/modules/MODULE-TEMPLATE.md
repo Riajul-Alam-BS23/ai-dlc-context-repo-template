@@ -1,3 +1,9 @@
+---
+status: draft
+owner:
+last_reviewed: {{DATE}}
+---
+
 # {NN}-{module-name}
 
 Copy to `docs/05-breakdown/modules/{NN}-{module-name}.md`. The number prefix matches the spec and API reference.

@@ -1,3 +1,9 @@
+---
+status: draft
+owner:
+last_reviewed: {{DATE}}
+---
+
 # AI Assistant Rules
 
 Project rules for every AI tool. Keep the universal section. Replace the examples in the project-specific section with your stack's rules and delete what does not apply.

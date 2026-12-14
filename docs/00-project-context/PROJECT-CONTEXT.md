@@ -1,3 +1,9 @@
+---
+status: draft
+owner:
+last_reviewed: {{DATE}}
+---
+
 # Project Context
 
 Phase 0. Owner: {Architect / tech lead}. Last updated: {{DATE}}

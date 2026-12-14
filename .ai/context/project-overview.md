@@ -1,3 +1,9 @@
+---
+status: draft
+owner:
+last_reviewed: {{DATE}}
+---
+
 # {{PROJECT_NAME}}: Project Overview
 
 AI-facing summary. Keep under two pages. Link to `docs/` for detail instead of copying it.
