@@ -5,7 +5,33 @@
       "Bash(./scripts/check-traceability.sh)",
       "Bash(./scripts/check-context-health.sh)",
       "Bash(./scripts/verify-project-docs.sh)",
-      "Bash(./scripts/update-from-template.sh)"
+      "Bash(./scripts/update-from-template.sh)",
+      "Bash(./scripts/check-context.sh --dry-run)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/session-context.sh" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-protected.sh" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/post-edit-check.sh" }
+        ]
+      }
     ]
   }
 }
