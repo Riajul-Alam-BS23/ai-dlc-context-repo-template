@@ -1,0 +1,25 @@
+name: Context test
+
+# Asks Claude the questions in .ai/context-test.md and fails if an answer is wrong. It costs money, so it runs only when you start it.
+# Needs a repository secret named ANTHROPIC_API_KEY.
+# Not run in the template's own CI. Check the install command and pin a version against the Claude Code documentation before relying on it.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  context-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Ask the questions
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: ./scripts/check-context.sh --bare --max-budget-usd 0.5
