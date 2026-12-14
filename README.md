@@ -51,8 +51,3 @@ AGENTS.md  CLAUDE.md       rules every AI tool follows
 4. Work through the phases in [PROJECT-INDEX.md](PROJECT-INDEX.md). Skip phases that do not apply
    (greenfield 0-1-2-3-(4)-5-6, brownfield heavy 0 then deltas, proof of concept 0-2 plus one module).
 5. Replace the example rules in `.ai/AI-ASSISTANT-RULES.md` with your stack's rules.
-
-## Credit
-
-Structure adapted from the AI-DLC Playbook: https://mirrayan.github.io/AI-DLC-playbook/
-(https://github.com/MirRayan/AI-DLC-playbook). Text here is written for this template.
