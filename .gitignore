@@ -1,0 +1,6 @@
+.DS_Store
+.idea/
+.vscode/
+*.bak
+.link-check-failed
+.ai/context-recovery-log.md
