@@ -10,27 +10,70 @@ site_dir: site
 
 theme:
   name: material
+  icon:
+    logo: material/file-tree-outline
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
+    - navigation.indexes
     - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - toc.follow
     - search.suggest
+    - search.highlight
     - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
 
 markdown_extensions:
   - tables
   - admonition
+  - attr_list
+  - md_in_html
   - toc:
       permalink: true
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
   - Home: index.md
-  - Start here:
+  - Get started:
+      - Quick start: getting-started.md
+      - Repo README: repo-readme.md
       - Project index: PROJECT-INDEX.md
       - AI session guide: AI-SESSION-GUIDE.md
       - Context recovery: CONTEXT-RECOVERY.md
       - AGENTS.md: AGENTS.md
-      - Glossary: docs/GLOSSARY.md
-      - FAQ: docs/FAQ.md
   - Phases:
       - 0 Project context: docs/00-project-context/PROJECT-CONTEXT.md
       - 1 Concept note: docs/01-concept/CONCEPT-NOTE.md
@@ -40,39 +83,40 @@ nav:
       - 5 Module breakdown: docs/05-breakdown/modules/MODULE-TEMPLATE.md
       - 5 Backend index: docs/05-breakdown/backend/BACKEND-INDEX.md
       - 6 Test context: docs/06-development/TEST-CONTEXT-TEMPLATE.md
-  - Decisions:
-      - Index: docs/03-architecture/decisions/README.md
+  - Decisions and process:
+      - Decision index: docs/03-architecture/decisions/README.md
       - ADR template: docs/03-architecture/decisions/ADR-TEMPLATE.md
       - PDR template: docs/03-architecture/decisions/PDR-TEMPLATE.md
       - Diagram update protocol: docs/03-architecture/diagrams/DIAGRAM-UPDATE-PROTOCOL.md
-  - Process:
       - Impact analysis: docs/process/IMPACT-ANALYSIS.md
       - Documentation sync: docs/process/DOCUMENTATION-SYNC.md
       - PR checklist: docs/process/PR-CHECKLIST.md
       - Backend API agent rules: docs/process/AGENT-RULES-BACKEND-API.md
-  - AI rules:
+  - AI rules and workflows:
       - Assistant rules: ai/AI-ASSISTANT-RULES.md
       - Session protocol: ai/SESSION-PROTOCOL.md
       - Project overview: ai/context/project-overview.md
       - Service template: ai/context/services/SERVICE-TEMPLATE.md
-  - Workflows:
-      - Overview: ai/workflows/README.md
+      - Workflows overview: ai/workflows/README.md
       - Pending decision: ai/workflows/pending-decision-workflow.md
       - Decision protocol: ai/workflows/decision-making-protocol.md
       - Architecture review: ai/workflows/architecture-review-checklist.md
       - Task breakdown: ai/workflows/task-breakdown-guide.md
       - Design review: ai/workflows/design-review-workflow.md
       - Backend API mapping: ai/workflows/backend-api-mapping-workflow.md
-  - Templates:
+  - Templates and example:
       - Sprint ticket: starter-templates/sprint-ticket-template.md
       - API reference: starter-templates/api-reference-template.md
       - Commit message: starter-templates/commit-message-template.md
-  - Example (Desk Booking):
-      - About: examples/desk-booking/README.md
-      - Project context: examples/desk-booking/PROJECT-CONTEXT.md
-      - Project index: examples/desk-booking/PROJECT-INDEX.md
-      - Concept note: examples/desk-booking/CONCEPT-NOTE.md
-      - Specification: examples/desk-booking/SPECIFICATION.md
-      - ADR-001: examples/desk-booking/ADR-001-stack.md
-      - Module 01: examples/desk-booking/MODULE-01-booking.md
-  - Scripts: scripts/README.md
+      - "Example: Desk Booking":
+          - About: examples/desk-booking/README.md
+          - Project context: examples/desk-booking/PROJECT-CONTEXT.md
+          - Project index: examples/desk-booking/PROJECT-INDEX.md
+          - Concept note: examples/desk-booking/CONCEPT-NOTE.md
+          - Specification: examples/desk-booking/SPECIFICATION.md
+          - ADR-001: examples/desk-booking/ADR-001-stack.md
+          - Module 01: examples/desk-booking/MODULE-01-booking.md
+  - Reference:
+      - Glossary: docs/GLOSSARY.md
+      - FAQ: docs/FAQ.md
+      - Scripts: scripts/README.md

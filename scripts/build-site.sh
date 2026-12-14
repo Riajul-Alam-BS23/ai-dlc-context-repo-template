@@ -11,7 +11,12 @@ out="$root/site-src"
 rm -rf "$out"
 mkdir -p "$out/scripts"
 
-cp "$root/README.md" "$out/index.md"
+# The home page and quick start are written for the site; the repo README is kept as a page too.
+cp "$root/docs-site/index.md" "$out/index.md"
+cp "$root/docs-site/getting-started.md" "$out/getting-started.md"
+cp "$root/README.md" "$out/repo-readme.md"
+mkdir -p "$out/stylesheets"
+cp "$root/docs-site/extra.css" "$out/stylesheets/extra.css"
 for f in AGENTS.md PROJECT-INDEX.md AI-SESSION-GUIDE.md CONTEXT-RECOVERY.md; do
   cp "$root/$f" "$out/$f"
 done

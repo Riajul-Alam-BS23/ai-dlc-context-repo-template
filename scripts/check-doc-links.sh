@@ -20,7 +20,7 @@ while IFS= read -r -d '' file; do
       echo 1 > "$root/.link-check-failed"
     fi
   done
-done < <(find "$root" -type f -name '*.md' -not -path '*/.git/*' -print0)
+done < <(find "$root" -type f -name '*.md' -not -path '*/.git/*' -not -path '*/docs-site/*' -not -path '*/site-src/*' -not -path '*/site/*' -print0)
 
 if [ -f "$root/.link-check-failed" ]; then
   rm -f "$root/.link-check-failed"
