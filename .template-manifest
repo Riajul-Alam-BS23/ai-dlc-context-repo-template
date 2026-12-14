@@ -1,0 +1,49 @@
+# Which template files a project may update from the template.
+#
+#   managed  the template owns it. update-from-template.sh may offer updates.
+#   seed     copied once, then yours. Never updated. New upstream seed files are only listed.
+#   ignore   not part of a project's context (template site, licence, template tests).
+#
+# One rule per line: <class> <pattern>. First match wins. A pattern ending in / matches a folder.
+# Anything that matches no rule is "project" content and is left alone.
+
+source https://github.com/Riajul-Alam-BS23/ai-dlc-context-repo-template
+
+# Not part of a project
+ignore .git/
+ignore site/
+ignore site-src/
+ignore docs-site/
+ignore examples/
+ignore tests/
+ignore mkdocs.yml
+ignore LICENSE
+ignore CHANGELOG.md
+ignore TEMPLATE-VERSION
+ignore .template-lock
+ignore .github/workflows/pages.yml
+
+# Owned by the template
+managed .template-manifest
+managed scripts/
+managed .claude/commands/
+managed .cursor/rules/
+managed .ai/workflows/
+managed .ai/SESSION-PROTOCOL.md
+managed .ai/context/services/SERVICE-TEMPLATE.md
+managed docs/process/
+managed docs/GLOSSARY.md
+managed docs/FAQ.md
+managed docs/03-architecture/decisions/ADR-TEMPLATE.md
+managed docs/03-architecture/decisions/PDR-TEMPLATE.md
+managed docs/03-architecture/diagrams/DIAGRAM-UPDATE-PROTOCOL.md
+managed docs/05-breakdown/modules/MODULE-TEMPLATE.md
+managed docs/05-breakdown/backend/README.md
+managed docs/06-development/TEST-CONTEXT-TEMPLATE.md
+managed templates/
+managed AI-SESSION-GUIDE.md
+managed CONTEXT-RECOVERY.md
+managed .github/workflows/docs-check.yml
+
+# Copied once, then yours: everything else the template ships
+seed *

@@ -37,5 +37,12 @@ foreach ($file in $files) {
   }
 }
 
+# The lock is written by a bash script. Without bash, run it later: update-from-template.sh --adopt.
+if (Get-Command bash -ErrorAction SilentlyContinue) {
+  bash "$root/scripts/write-template-lock.sh" --root "$root" --name "$ProjectName" --kebab "$kebab" --date "$today" | Out-Null
+} else {
+  Write-Host 'bash not found: skipped .template-lock. Later, from Git Bash or WSL, run: ./scripts/update-from-template.sh --adopt --name "<name>" --version <version>'
+}
+
 Write-Host "Initialised for `"$ProjectName`" (repo prefix: $kebab)."
 Write-Host 'Next: delete the template note in README.md, then fill PROJECT-INDEX.md and Phase 0.'

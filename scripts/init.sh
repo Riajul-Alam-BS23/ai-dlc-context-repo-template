@@ -31,5 +31,8 @@ find "$root" -type f -name '*.md' -not -path '*/.git/*' -print0 |
     rm -f "$file.bak"
   done
 
+# Record the template version and the hash of each managed file, so update-from-template.sh can tell your edits from upstream's.
+"$root/scripts/write-template-lock.sh" --root "$root" --name "$name" --kebab "$kebab" --date "$today" >/dev/null
+
 echo "Initialised for \"$name\" (repo prefix: $kebab)."
 echo "Next: delete the template note in README.md, then fill PROJECT-INDEX.md and Phase 0."
