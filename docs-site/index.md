@@ -152,6 +152,18 @@ Skip what does not apply: a small project can run phases 0 to 2 and one module o
 
     A small filled-in project, so you can see the finished shape.
 
+-   :material-robot-happy-outline:{ .lg .middle } **[AI tool setup](ai-tools.md)**
+
+    ---
+
+    Claude Code skills, hooks and agents, Cursor rules, and the context test.
+
+-   :material-layers-triple-outline:{ .lg .middle } **[Stack profiles](profiles/README.md)**
+
+    ---
+
+    Real rules and standards for a stack, such as Spring Boot with DDD.
+
 -   :material-update:{ .lg .middle } **[Staying up to date](staying-up-to-date.md)**
 
     ---

@@ -48,10 +48,10 @@ These four files load into every AI session, so keep them short and true.
 !!! tip "Tool setup is included"
     The repo already has config for the two most common AI tools. Both only point at `AGENTS.md`, so the rules live in one place.
 
-    - **Claude Code:** `CLAUDE.md` plus slash commands in `.claude/commands/`: `/load-context`, `/impact-analysis`, `/new-adr` and `/verify-docs`.
+    - **Claude Code:** `CLAUDE.md` imports the four context files, with skills (`/load-context`, `/impact-analysis`, `/new-adr`, `/verify-docs`, `/doc-sync`), two read-only subagents, hooks and path-scoped rules.
     - **Cursor:** rules in `.cursor/rules/` that load the context files first and protect the API registry.
 
-    Using another tool (Copilot, ChatGPT)? Paste the starter prompt in step 5 instead.
+    Using another tool (Copilot, ChatGPT)? Paste the starter prompt in step 5 instead. Details: [AI tool setup](ai-tools.md).
 
 ## 4. Work through the phases
 
@@ -62,7 +62,7 @@ Start with **Phase 0** (`docs/00-project-context/PROJECT-CONTEXT.md`). Each phas
 
 ## 5. Run your first AI session
 
-Open a **new chat** for each task. In Claude Code, run `/load-context`. In Cursor, the always-on rule loads them for you. Otherwise paste:
+Open a **new chat** for each task. In Claude Code the four files load automatically; run `/load-context` to confirm the AI understood them. In Cursor, the always-on rule loads them for you. Otherwise paste:
 
 ```text
 I'm working on My Project. Load, in order: AGENTS.md, PROJECT-INDEX.md,

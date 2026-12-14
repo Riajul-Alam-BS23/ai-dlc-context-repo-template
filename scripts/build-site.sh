@@ -15,6 +15,7 @@ mkdir -p "$out/scripts"
 cp "$root/docs-site/index.md" "$out/index.md"
 cp "$root/docs-site/getting-started.md" "$out/getting-started.md"
 cp "$root/docs-site/staying-up-to-date.md" "$out/staying-up-to-date.md"
+cp "$root/docs-site/ai-tools.md" "$out/ai-tools.md"
 cp "$root/CHANGELOG.md" "$out/changelog.md"
 cp "$root/README.md" "$out/repo-readme.md"
 mkdir -p "$out/stylesheets"
@@ -26,11 +27,13 @@ cp -R "$root/docs" "$out/docs"
 # MkDocs drops a folder named templates by default, so it is published as starter-templates.
 cp -R "$root/templates" "$out/starter-templates"
 cp -R "$root/examples" "$out/examples"
+cp -R "$root/profiles" "$out/profiles"
 # MkDocs skips dot folders, so .ai is published as ai and links to it are rewritten.
 cp -R "$root/.ai" "$out/ai"
 cp "$root/scripts/README.md" "$out/scripts/README.md"
 
 find "$out" -name '.gitkeep' -delete
+rm -rf "$out/profiles/spring-boot-ddd/adr"
 find "$out" -name '*.md' -print0 |
   while IFS= read -r -d '' file; do
     # Placeholders not yet filled by init.sh read as plain text on the site.

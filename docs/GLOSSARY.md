@@ -97,4 +97,10 @@ API registry statuses: `verified` (smoke-tested), `pending` (agreed, not confirm
 | ID registry | `docs/id-registry.txt`: the published IDs. A listed ID that disappears fails the check, which enforces "never rename an ID". |
 | Front matter | The `status`, `owner` and `last_reviewed` block at the top of a document, between `---` lines. |
 | Context health | The checks on front matter, decision statuses, review age and the size of the files loaded every session. `scripts/check-context-health.sh`. |
+| Skill | A Claude Code instruction file (`.claude/skills/<name>/SKILL.md`) run with `/name`, or started by Claude when the task matches. |
+| Subagent | A Claude Code helper with its own instructions and limited tools (`.claude/agents/`). |
+| Hook | A script Claude Code runs at an event, such as session start or after an edit (`.claude/settings.json`). |
+| Context test | Questions about the project asked in a fresh AI session that sees only the Tier-1 files, graded by expected words. `scripts/check-context.sh`. |
+| Stack profile | A folder under `profiles/` that turns the blank project rules into real ones for a stack, plus standards and starter ADRs. |
+| Code repo kit | Files for a code repo that point its AI sessions at this context repo and check for a `Docs:` line in pull requests. |
 | Context budget | The word limit for the Tier-1 files. They load into every session, so they must stay small. |

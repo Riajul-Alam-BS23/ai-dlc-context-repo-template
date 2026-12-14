@@ -47,6 +47,16 @@ Terms are defined in [GLOSSARY.md](GLOSSARY.md).
 
 **The Tier-1 size warning keeps appearing.** The four files loaded every session are over the word budget. Move detail into `docs/` and link to it. Raise the limit with `--budget` only if the extra content really belongs in every session.
 
+**Claude Code ignores my hooks and permissions.** It ignores a project's `.claude/settings.json` until you trust the folder. Run `claude` in the repo once and accept the trust dialog. The hooks also need `jq`.
+
+**What does the context test cost, and when do I run it?** About 5 to 10 cents per question, using your Claude login. Run it after changing a Tier-1 file. Start with `--dry-run`. Keep it to about ten questions.
+
+**The context test says NOT IN CONTEXT.** The four Tier-1 files do not contain that fact. Add it to the right file (briefly), or link to where it lives, then run the test again.
+
+**How do I use the Spring Boot profile?** `./scripts/apply-profile.sh spring-boot-ddd`, then set versions in `docs/standards/tech-stack.md` and accept or change ADR-001 and ADR-002. It fills the block between the profile markers in `.ai/AI-ASSISTANT-RULES.md`, so keep those markers.
+
+**How do I connect my code repo?** `./scripts/export-code-kit.sh ../my-project-api` copies a `CLAUDE.md`, a pull request template and a `Docs:` line check into it.
+
 ## AI sessions
 
 **Should I start a new chat for each task?** Yes, when you switch task, module, feature or repo. Load the Tier-1 files and add only the new task's context. Continue the same chat only for the same ticket on the same day.

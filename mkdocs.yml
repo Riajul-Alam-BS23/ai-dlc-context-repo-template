@@ -69,6 +69,7 @@ nav:
   - Home: index.md
   - Get started:
       - Quick start: getting-started.md
+      - AI tool setup: ai-tools.md
       - Staying up to date: staying-up-to-date.md
       - Repo README: repo-readme.md
       - Project index: PROJECT-INDEX.md
@@ -105,6 +106,16 @@ nav:
       - Task breakdown: ai/workflows/task-breakdown-guide.md
       - Design review: ai/workflows/design-review-workflow.md
       - Backend API mapping: ai/workflows/backend-api-mapping-workflow.md
+  - Stack profiles:
+      - Overview: profiles/README.md
+      - Spring Boot with DDD: profiles/spring-boot-ddd/profile.md
+      - Rules block: profiles/spring-boot-ddd/rules.md
+      - Architecture standards: profiles/spring-boot-ddd/standards/architecture.md
+      - API conventions: profiles/spring-boot-ddd/standards/api-conventions.md
+      - Database design: profiles/spring-boot-ddd/standards/database-design.md
+      - Testing standards: profiles/spring-boot-ddd/standards/testing.md
+      - Security standards: profiles/spring-boot-ddd/standards/security.md
+      - Tech stack: profiles/spring-boot-ddd/standards/tech-stack.md
   - Templates and example:
       - Sprint ticket: starter-templates/sprint-ticket-template.md
       - API reference: starter-templates/api-reference-template.md
